@@ -1,0 +1,9 @@
+{
+  "name": "fichier-formateurs-api",
+  "version": "1.0.0",
+  "private": true,
+  "dependencies": {
+    "@azure/data-tables": "^13.2.2",
+    "@azure/storage-blob": "^12.17.0"
+  }
+}

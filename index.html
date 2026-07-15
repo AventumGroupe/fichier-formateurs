@@ -1,0 +1,270 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Fichier Formateurs</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,500;9..144,600;9..144,700&family=Inter:wght@400;500;600;700&family=IBM+Plex+Mono:wght@500;600&display=swap" rel="stylesheet">
+<script src="https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.min.js"></script>
+<style>
+  :root{
+    --paper:#F3F1EA; --paper-raised:#FFFFFF; --ink:#1E2A38; --ink-soft:#5B6672; --ink-faint:#8B93A0;
+    --accent:#3C6E58; --accent-soft:#E3ECE6; --amber:#C98A3C; --amber-soft:#F5E8D4; --denim:#3B5B74;
+    --line:#DCD7CB; --danger:#B3492E; --danger-soft:#F6E1DA;
+    --shadow:0 1px 2px rgba(30,42,56,.06), 0 6px 18px rgba(30,42,56,.07);
+    --font-display:'Fraunces', Georgia, serif; --font-body:'Inter', system-ui, -apple-system, sans-serif; --font-mono:'IBM Plex Mono', ui-monospace, monospace;
+  }
+  *{box-sizing:border-box;}
+  body{margin:0; background:var(--paper); color:var(--ink); font-family:var(--font-body);}
+  a{color:inherit;}
+
+  /* Login screen */
+  .ff-login{min-height:100vh; display:flex; align-items:center; justify-content:center; padding:20px;}
+  .ff-login-card{background:var(--paper-raised); border:1px solid var(--line); border-radius:14px; padding:32px 28px; max-width:380px; width:100%; box-shadow:var(--shadow);}
+  .ff-login-eyebrow{font-family:var(--font-mono); font-size:11px; letter-spacing:.09em; text-transform:uppercase; color:var(--ink-soft); display:block; margin-bottom:6px;}
+  .ff-login-title{font-family:var(--font-display); font-style:italic; font-weight:600; font-size:24px; margin:0 0 8px;}
+  .ff-login-text{font-size:13px; color:var(--ink-soft); margin:0 0 18px; line-height:1.5;}
+
+  /* Header */
+  .ff-header{position:sticky; top:0; z-index:10; background:var(--paper); border-bottom:1px solid var(--line); padding:22px 24px 18px;}
+  .ff-header-top{display:flex; align-items:baseline; justify-content:space-between; gap:16px; max-width:1080px; margin:0 auto 16px;}
+  .ff-title{font-family:var(--font-display); font-weight:600; font-style:italic; font-size:28px; letter-spacing:-.01em; margin:0;}
+  .ff-subtitle{font-family:var(--font-mono); font-size:11px; letter-spacing:.09em; text-transform:uppercase; color:var(--ink-soft); margin-top:4px; display:block;}
+  .ff-new-btn{background:var(--ink); color:var(--paper); border:none; border-radius:8px; padding:11px 18px; font-family:var(--font-body); font-weight:600; font-size:14px; cursor:pointer; white-space:nowrap; display:flex; align-items:center; gap:8px;}
+  .ff-new-btn:hover{background:var(--accent);}
+  .ff-search-row{max-width:1080px; margin:0 auto; display:grid; grid-template-columns:1.4fr 1fr 1fr auto; gap:10px;}
+  .ff-search-field{position:relative;}
+  .ff-search-field input{width:100%; font-family:var(--font-body); font-size:14px; padding:10px 12px 10px 34px; border:1px solid var(--line); border-radius:8px; background:var(--paper-raised); color:var(--ink);}
+  .ff-search-field input:focus{outline:2px solid var(--accent); outline-offset:1px;}
+  .ff-search-field svg{position:absolute; left:10px; top:50%; transform:translateY(-50%); width:14px; height:14px; stroke:var(--ink-faint);}
+  .ff-reset-link{background:none; border:none; color:var(--ink-soft); font-family:var(--font-body); font-size:13px; cursor:pointer; text-decoration:underline; text-underline-offset:3px; white-space:nowrap;}
+  .ff-filter-row{max-width:1080px; margin:10px auto 0; display:flex; justify-content:flex-end;}
+  .ff-checkbox-label{font-size:12.5px; color:var(--ink-soft); display:flex; align-items:center; gap:6px; cursor:pointer;}
+
+  .ff-main{max-width:1080px; margin:0 auto; padding:26px 24px 0;}
+  .ff-count{font-family:var(--font-mono); font-size:12px; color:var(--ink-faint); margin:0 0 16px; letter-spacing:.03em;}
+  .ff-grid{display:grid; grid-template-columns:repeat(auto-fill, minmax(270px,1fr)); gap:14px;}
+  .ff-card{background:var(--paper-raised); border:1px solid var(--line); border-radius:10px; box-shadow:var(--shadow); cursor:pointer; overflow:hidden; display:flex;}
+  .ff-card:hover{transform:translateY(-2px);}
+  .ff-card:focus-visible{outline:2px solid var(--accent); outline-offset:2px;}
+  .ff-tab{width:34px; flex-shrink:0; display:flex; align-items:center; justify-content:center; font-family:var(--font-mono); font-weight:600; font-size:12px; color:#fff; writing-mode:vertical-rl; text-orientation:mixed; letter-spacing:.06em; padding:10px 0;}
+  .ff-card-body{padding:14px 16px; flex:1; min-width:0;}
+  .ff-card-top{display:flex; align-items:center; gap:10px; margin-bottom:8px;}
+  .ff-avatar-img{width:42px; height:42px; border-radius:50%; object-fit:cover; flex-shrink:0; border:1px solid var(--line); background:var(--paper);}
+  .ff-avatar-fallback{width:42px; height:42px; border-radius:50%; flex-shrink:0; display:flex; align-items:center; justify-content:center; font-family:var(--font-display); font-weight:600; font-size:15px; color:#fff;}
+  .ff-card-name{font-family:var(--font-display); font-weight:600; font-size:17px; margin:0; color:var(--ink); overflow:hidden; text-overflow:ellipsis; white-space:nowrap;}
+  .ff-card-loc{font-size:13px; color:var(--ink-soft); margin:0 0 8px; display:flex; align-items:center; gap:5px;}
+  .ff-card-loc svg{width:12px; height:12px; stroke:var(--ink-faint); flex-shrink:0;}
+  .ff-tag{display:inline-block; background:var(--accent-soft); color:var(--accent); font-size:11.5px; font-weight:600; padding:3px 9px; border-radius:20px;}
+  .ff-tags-row{display:flex; flex-wrap:wrap; gap:6px; margin-bottom:9px;}
+  .ff-badge-soon{background:var(--amber-soft); color:var(--amber); font-size:11px; font-weight:600; padding:3px 9px; border-radius:20px;}
+  .ff-badge-expired{background:var(--danger-soft); color:var(--danger); font-size:11px; font-weight:600; padding:3px 9px; border-radius:20px;}
+  .ff-card-contact{font-size:12.5px; color:var(--ink-faint); display:flex; flex-direction:column; gap:3px; margin-bottom:8px;}
+  .ff-card-contact span{display:flex; align-items:center; gap:5px;}
+  .ff-card-contact svg{width:11px; height:11px; stroke:var(--ink-faint); flex-shrink:0;}
+  .ff-card-comment{font-size:12.5px; color:var(--ink-soft); line-height:1.4; display:-webkit-box; -webkit-line-clamp:2; -webkit-box-orient:vertical; overflow:hidden;}
+  .ff-empty{text-align:center; padding:70px 20px; color:var(--ink-soft); font-size:15px; border:1px dashed var(--line); border-radius:12px;}
+  .ff-empty strong{display:block; font-family:var(--font-display); font-size:19px; color:var(--ink); margin-bottom:6px; font-weight:600;}
+
+  .ff-overlay{position:fixed; inset:0; background:rgba(30,42,56,.42); display:flex; align-items:center; justify-content:center; z-index:100; padding:20px;}
+  .ff-modal{background:var(--paper-raised); border-radius:14px; width:100%; max-width:560px; max-height:88vh; overflow-y:auto; box-shadow:0 20px 60px rgba(0,0,0,.25);}
+  .ff-modal-head{display:flex; align-items:center; justify-content:space-between; padding:18px 22px; border-bottom:1px solid var(--line); position:sticky; top:0; background:var(--paper-raised); z-index:2;}
+  .ff-modal-title{font-family:var(--font-display); font-weight:600; font-size:19px; margin:0;}
+  .ff-close{background:none; border:none; cursor:pointer; color:var(--ink-soft); font-size:20px; line-height:1; padding:4px;}
+  .ff-modal-body{padding:22px;}
+  .ff-choose-grid{display:grid; grid-template-columns:1fr 1fr; gap:12px;}
+  .ff-choose-btn{border:1px dashed var(--line); background:var(--paper); border-radius:10px; padding:26px 14px; text-align:center; cursor:pointer; display:flex; flex-direction:column; align-items:center; gap:10px; color:var(--ink);}
+  .ff-choose-btn:hover{border-color:var(--accent); background:var(--accent-soft);}
+  .ff-choose-btn svg{width:26px; height:26px; stroke:var(--accent);}
+  .ff-choose-btn span{font-weight:600; font-size:14px;}
+  .ff-choose-hint{font-size:12px; color:var(--ink-faint); margin-top:14px; text-align:center;}
+  .ff-loading{display:flex; flex-direction:column; align-items:center; gap:16px; padding:50px 10px; color:var(--ink-soft); font-size:14px;}
+  .ff-spinner{width:30px; height:30px; border-radius:50%; border:3px solid var(--line); border-top-color:var(--accent); animation:ff-spin .8s linear infinite;}
+  @keyframes ff-spin{to{transform:rotate(360deg);}}
+  .ff-error-box{background:var(--danger-soft); color:var(--danger); border-radius:8px; padding:12px 14px; font-size:13.5px; margin-bottom:16px;}
+  .ff-form-grid{display:grid; grid-template-columns:1fr 1fr; gap:12px;}
+  .ff-field{display:flex; flex-direction:column; gap:5px; margin-bottom:13px;}
+  .ff-field.full{grid-column:1/-1;}
+  .ff-field label{font-family:var(--font-mono); font-size:10.5px; text-transform:uppercase; letter-spacing:.07em; color:var(--ink-faint);}
+  .ff-field input, .ff-field textarea{font-family:var(--font-body); font-size:14px; padding:9px 11px; border:1px solid var(--line); border-radius:7px; background:var(--paper); color:var(--ink); width:100%;}
+  .ff-field textarea{resize:vertical; min-height:70px;}
+  .ff-field input:focus, .ff-field textarea:focus{outline:2px solid var(--accent); outline-offset:1px; background:var(--paper-raised);}
+  .ff-thumb-row{display:flex; gap:14px; align-items:flex-start; margin-bottom:16px;}
+  .ff-thumb{width:84px; height:84px; border-radius:8px; object-fit:cover; border:1px solid var(--line); flex-shrink:0; background:var(--paper);}
+  .ff-thumb-note{font-size:12px; color:var(--ink-faint); line-height:1.5;}
+  .ff-modal-actions{display:flex; justify-content:space-between; align-items:center; margin-top:6px; gap:10px;}
+  .ff-btn-primary{background:var(--ink); color:var(--paper); border:none; border-radius:8px; padding:11px 20px; font-weight:600; font-size:14px; cursor:pointer;}
+  .ff-btn-primary:hover{background:var(--accent);}
+  .ff-btn-ghost{background:none; border:1px solid var(--line); border-radius:8px; padding:10px 16px; font-size:14px; cursor:pointer; color:var(--ink-soft); text-decoration:none; display:inline-block;}
+  .ff-btn-danger{background:none; border:none; color:var(--danger); font-size:13px; cursor:pointer; text-decoration:underline; text-underline-offset:3px;}
+  .ff-consent-box{background:var(--paper); border:1px solid var(--line); border-radius:8px; padding:12px 14px; margin-bottom:16px;}
+  .ff-consent-line{font-size:13px; color:var(--ink-soft); margin:0 0 10px; line-height:1.5;}
+  .ff-consent-actions{display:flex; gap:10px; flex-wrap:wrap;}
+  .ff-footer-note{max-width:1080px; margin:34px auto 0; padding:0 24px 40px; font-size:12px; color:var(--ink-faint); display:flex; justify-content:space-between; align-items:center; gap:10px; flex-wrap:wrap;}
+  .ff-footer-note button{background:none; border:none; color:var(--ink-faint); text-decoration:underline; text-underline-offset:3px; cursor:pointer; font-size:12px;}
+  .ff-toast{position:fixed; top:16px; left:50%; transform:translateX(-50%); background:var(--ink); color:var(--paper); padding:10px 18px; border-radius:8px; font-size:13.5px; z-index:300; box-shadow:var(--shadow); opacity:0; pointer-events:none; transition:opacity .2s ease; max-width:90vw; text-align:center;}
+  .ff-toast.visible{opacity:1;}
+  #ffConfirmOverlay{z-index:400;}
+
+  @media (max-width:680px){
+    .ff-search-row{grid-template-columns:1fr;}
+    .ff-header-top{flex-direction:column; align-items:flex-start; gap:10px;}
+    .ff-form-grid{grid-template-columns:1fr;}
+    .ff-choose-grid{grid-template-columns:1fr;}
+  }
+</style>
+</head>
+<body>
+
+<div id="ffToast" class="ff-toast"></div>
+
+<div class="ff-overlay" id="ffConfirmOverlay" style="display:none;">
+  <div class="ff-modal" style="max-width:380px;">
+    <div class="ff-modal-body">
+      <p id="ffConfirmText" style="margin:0 0 20px; font-size:14px; line-height:1.6;"></p>
+      <div style="display:flex; gap:10px; justify-content:flex-end;">
+        <button class="ff-btn-ghost" id="ffConfirmCancel">Annuler</button>
+        <button class="ff-btn-primary" id="ffConfirmOk">Confirmer</button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- Écran de connexion -->
+<div id="ffLogin" class="ff-login">
+  <div class="ff-login-card">
+    <span class="ff-login-eyebrow">Fichier Formateurs</span>
+    <h1 class="ff-login-title">Accès protégé</h1>
+    <p class="ff-login-text">Saisissez le mot de passe partagé pour accéder au fichier.</p>
+    <div class="ff-field full"><label for="ffLoginPw">Mot de passe</label><input type="password" id="ffLoginPw"></div>
+    <div id="ffLoginError" class="ff-error-box" style="display:none;"></div>
+    <button class="ff-btn-primary" id="ffLoginSubmit" style="width:100%;">Continuer</button>
+    <p class="ff-login-text" style="margin-top:16px; margin-bottom:0;">Mot de passe oublié ? Il doit être mis à jour par un administrateur dans la configuration Azure de l'application (variable <code>APP_PASSWORD</code>).</p>
+  </div>
+</div>
+
+<!-- Application principale -->
+<div id="ff-root" style="display:none;">
+  <div class="ff-header">
+    <div class="ff-header-top">
+      <div>
+        <h1 class="ff-title">Fichier Formateurs</h1>
+        <span class="ff-subtitle">Répertoire des intervenants</span>
+      </div>
+      <button class="ff-new-btn" id="ffOpenNew">
+        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><path d="M12 5v14M5 12h14"/></svg>
+        Nouveau CV
+      </button>
+    </div>
+    <div class="ff-search-row">
+      <div class="ff-search-field">
+        <svg viewBox="0 0 24 24" fill="none" stroke-width="2"><circle cx="11" cy="11" r="7"/><path d="M21 21l-4.3-4.3"/></svg>
+        <input id="ffSearchText" type="text" placeholder="Recherche libre (nom, commentaire, coordonnées…)">
+      </div>
+      <div class="ff-search-field">
+        <svg viewBox="0 0 24 24" fill="none" stroke-width="2"><path d="M12 21s7-6.2 7-11.5A7 7 0 0 0 5 9.5C5 14.8 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.5"/></svg>
+        <input id="ffSearchLoc" type="text" placeholder="Ville, département, région">
+      </div>
+      <div class="ff-search-field">
+        <svg viewBox="0 0 24 24" fill="none" stroke-width="2"><path d="M12 3l8 4-8 4-8-4 8-4z"/><path d="M4 11l8 4 8-4M4 15l8 4 8-4"/></svg>
+        <input id="ffSearchSpec" type="text" placeholder="Spécialité">
+      </div>
+      <button class="ff-reset-link" id="ffResetFilters">Réinitialiser</button>
+    </div>
+    <div class="ff-filter-row">
+      <label class="ff-checkbox-label"><input type="checkbox" id="ffFilterConsent"> Afficher uniquement les fiches à renouveler ou expirées</label>
+    </div>
+  </div>
+
+  <div class="ff-main">
+    <p class="ff-count" id="ffCount"></p>
+    <div id="ffGrid" class="ff-grid"></div>
+    <div id="ffEmpty" class="ff-empty" style="display:none;"></div>
+  </div>
+
+  <div class="ff-footer-note">
+    <span>Données hébergées sur Azure, accessibles à toute personne disposant du mot de passe.</span>
+  </div>
+</div>
+
+<!-- Modal: nouveau CV / édition -->
+<div class="ff-overlay" id="ffOverlay" style="display:none;">
+  <div class="ff-modal" role="dialog" aria-modal="true">
+    <div class="ff-modal-head">
+      <h2 class="ff-modal-title" id="ffModalTitle">Nouveau CV</h2>
+      <button class="ff-close" id="ffClose" aria-label="Fermer">✕</button>
+    </div>
+    <div class="ff-modal-body">
+
+      <div id="ffStepChoose">
+        <div class="ff-choose-grid">
+          <button class="ff-choose-btn" id="ffPickImport">
+            <svg viewBox="0 0 24 24" fill="none" stroke-width="2"><path d="M4 16v3a2 2 0 002 2h12a2 2 0 002-2v-3"/><path d="M7 9l5-5 5 5"/><path d="M12 4v13"/></svg>
+            <span>Importer un fichier</span>
+          </button>
+          <button class="ff-choose-btn" id="ffPickCamera">
+            <svg viewBox="0 0 24 24" fill="none" stroke-width="2"><path d="M4 8a2 2 0 012-2h1l1.4-2h7.2L17 6h1a2 2 0 012 2v9a2 2 0 01-2 2H6a2 2 0 01-2-2V8z"/><circle cx="12" cy="13" r="3.5"/></svg>
+            <span>Prendre en photo</span>
+          </button>
+        </div>
+        <p class="ff-choose-hint">Formats acceptés : image (JPG, PNG) ou PDF. Les champs seront pré-remplis automatiquement puis restent modifiables.</p>
+        <input type="file" id="ffFileInput" accept="image/*,.pdf,application/pdf" style="display:none;">
+        <input type="file" id="ffCameraInput" accept="image/*" capture="environment" style="display:none;">
+      </div>
+
+      <div id="ffStepLoading" class="ff-loading" style="display:none;">
+        <div class="ff-spinner"></div>
+        <span id="ffLoadingText">Lecture du document…</span>
+      </div>
+
+      <div id="ffStepForm" style="display:none;">
+        <div id="ffErrorBox" class="ff-error-box" style="display:none;"></div>
+        <div class="ff-thumb-row" id="ffThumbRow" style="display:none;">
+          <img id="ffThumb" class="ff-thumb" alt="Aperçu du CV">
+          <p class="ff-thumb-note">Aperçu du document importé. Vérifiez et corrigez les champs détectés ci-dessous si besoin.</p>
+        </div>
+        <div class="ff-thumb-row" id="ffAvatarRow" style="display:none;">
+          <img id="ffAvatarThumb" class="ff-thumb" style="border-radius:50%;" alt="Photo détectée">
+          <p class="ff-thumb-note">Photo repérée automatiquement sur le CV. Le cadrage peut être approximatif.
+            <br><button type="button" class="ff-btn-danger" id="ffRemoveAvatar" style="margin-top:4px;">Retirer cette photo</button>
+          </p>
+        </div>
+        <div class="ff-form-grid">
+          <div class="ff-field"><label for="ffNom">Nom</label><input id="ffNom"></div>
+          <div class="ff-field"><label for="ffPrenom">Prénom</label><input id="ffPrenom"></div>
+          <div class="ff-field"><label for="ffTel">Téléphone</label><input id="ffTel"></div>
+          <div class="ff-field"><label for="ffEmail">Email</label><input id="ffEmail"></div>
+          <div class="ff-field"><label for="ffVille">Ville</label><input id="ffVille"></div>
+          <div class="ff-field"><label for="ffDept">Département</label><input id="ffDept" placeholder="ex : Rhône (69)"></div>
+          <div class="ff-field"><label for="ffRegion">Région</label><input id="ffRegion"></div>
+          <div class="ff-field"><label for="ffSpecialite">Spécialité</label><input id="ffSpecialite" placeholder="ex : Hygiène alimentaire"></div>
+          <div class="ff-field full"><label for="ffCommentaire">Commentaire (indexé pour la recherche)</label>
+            <textarea id="ffCommentaire" placeholder="Résumé du profil, remarques, mots-clés utiles à la recherche…"></textarea>
+          </div>
+        </div>
+
+        <div class="ff-consent-box" id="ffConsentBox" style="display:none;">
+          <p class="ff-consent-line" id="ffConsentLine"></p>
+          <div class="ff-consent-actions">
+            <a href="#" id="ffConsentEmailBtn" class="ff-btn-ghost">Générer la demande de renouvellement</a>
+            <button class="ff-btn-ghost" id="ffConsentRenewBtn" type="button">Consentement renouvelé aujourd'hui</button>
+          </div>
+        </div>
+
+        <div class="ff-modal-actions">
+          <button class="ff-btn-danger" id="ffDelete" style="display:none;">Supprimer cette fiche</button>
+          <div style="display:flex; gap:10px; margin-left:auto;">
+            <button class="ff-btn-ghost" id="ffCancel">Annuler</button>
+            <button class="ff-btn-primary" id="ffSave">Enregistrer</button>
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</div>
+
+<script src="script.js"></script>
+</body>
+</html>
